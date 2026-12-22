@@ -1,0 +1,263 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Luck Index · Roll a Stickman</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0e16;--box:#121925;--line:#283242;--sub:#a4b2c7;--mint:#66ecc6;--vio:#b6a0ff;--ink:#f3f6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#191932 0,transparent 630px),var(--bg);color:var(--ink);font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+main{max-width:1160px;margin:auto;padding:0 26px 48px}header,.row,nav,.wrap,.brand{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:760;letter-spacing:-.8px;white-space:nowrap}.brand span,em{color:var(--mint);font-style:normal}small,.note,p{color:var(--sub)}small,.note{font-size:12px}p{margin:6px 0 12px}nav{gap:6px}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#0c121d;min-width:0}button{font-size:13px;cursor:pointer;font-weight:620;transition:.16s}button:hover{border-color:#7891ad;background:#1e2a3c}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus,select:focus{outline:2px solid var(--mint);outline-offset:1px}nav button{color:var(--sub);background:none;border-color:transparent}nav button.on,.on{color:var(--mint);background:#173732;border-color:#306155}input,select{display:block;width:100%;margin-top:6px;font-weight:560;color:#f4f7ff;font-size:15px}label{font-size:12px;color:var(--sub);font-weight:530}h1,h2,h3{margin:0;letter-spacing:-.6px}h1{font-size:clamp(25px,4vw,33px);letter-spacing:-1.3px}h2{font-size:18px}h3{font-size:16px}.intro{padding:25px 0 17px}.intro p{margin:3px 0 0}.eyebrow,.badge,th{font-size:11px;font-weight:700;letter-spacing:1.1px;color:var(--sub)}.badge{display:inline-flex;border:1px solid var(--line);padding:5px 10px;border-radius:18px;letter-spacing:.5px;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:16px}.box,details{background:var(--box);border:1px solid var(--line);border-radius:18px;padding:21px;min-width:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0}.wrap{flex-wrap:wrap;gap:7px}.wrap button,.sm{padding:6px 11px;font-size:12px}.primary{background:var(--mint);border-color:var(--mint);color:#082719}.primary:hover{background:#96ffdf;color:#082719}.space{margin-top:16px}.result{position:relative;overflow:hidden;background:radial-gradient(circle at 89% 15%,#392e68 0,transparent 45%),linear-gradient(145deg,#172038,#111925 80%);border-color:#3a405b}.orb{position:absolute;right:5px;top:-8px;width:180px;pointer-events:none}.front{position:relative}.cap{font-size:clamp(34px,5vw,49px);line-height:1.2;letter-spacing:-2px;color:var(--mint);font-weight:760;margin:5px 0;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #ffffff20;margin-top:16px;padding-top:12px}.metrics strong{display:block;font-size:clamp(18px,3vw,25px);letter-spacing:-.7px;overflow-wrap:anywhere}#graph svg{display:block;width:100%;height:93px}.legend{display:flex;gap:15px;font-size:12px}.legend span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:6px}.legend span+span:before{background:var(--vio)}.chip{padding:5px 10px;display:inline-flex;align-items:center;gap:8px;background:#22263e;border:1px solid #443e66;color:#e1dbff;border-radius:8px;font-size:12px}.chip b{color:#b7a0ff}.warn{color:#ffcd86;font-size:13px}.filters{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:10px;margin:12px 0}.table{overflow:auto;max-height:530px;scrollbar-color:#405067 transparent}table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap}th{position:sticky;top:0;background:#192230;color:#bdc7da;z-index:1;letter-spacing:.4px}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}td{font-size:13px}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--box)}th:first-child{background:#192230;z-index:2}tr.sel td{background:#13312e}td small{display:block;font-size:11px}td label{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:14px;cursor:pointer}input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--mint);flex:none}td button{padding:5px 9px;color:var(--mint)}.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.meter{height:6px;background:#252f42;border-radius:8px;margin:13px 0 18px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#9e80ff,#6decda)}.unit{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);cursor:pointer}.unit:has(:checked){color:var(--sub);text-decoration:line-through}details{font-size:13px;color:var(--sub);padding:15px 20px;margin-top:15px}summary{cursor:pointer;color:var(--ink);font-weight:600}details li{margin:7px 0}footer{margin-top:20px}#mooninfo{margin:10px 0 0}#notice{margin-top:9px}.choice{margin:11px 0}.thin{color:var(--sub);font-weight:450}.off{border:0;background:none;color:var(--mint);padding:4px} [hidden]{display:none!important}
+@media(max-width:800px){.grid,.tags{grid-template-columns:1fr}header{flex-wrap:wrap;padding:15px 0}nav{order:3;width:100%;justify-content:space-between}nav button{padding:8px 6px;flex:1}main{padding:0 13px 30px}.box{padding:15px}.row{flex-wrap:wrap;gap:7px}.intro{padding:16px 0}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:span 2}.orb{width:130px}.fields{gap:9px}td label{font-size:12px}td:first-child{white-space:normal;min-width:140px}th,td{padding:9px 6px}input,select{padding:10px 7px;font-size:16px}.brand{font-size:19px}nav button{white-space:nowrap;font-size:12px}.badge{font-size:10px}#graph svg{height:80px}.cap{max-width:80%}}
+#language{width:auto;min-width:95px;font-size:13px;padding:8px}header nav{margin:auto}footer{text-align:right;color:var(--sub);font-weight:600;padding:16px 0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));column-gap:26px}.unit label{display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow-wrap:anywhere;color:var(--ink);cursor:pointer}.unit small{display:block;color:var(--sub);font-weight:400}.unit{gap:5px;cursor:auto}.unit:has(:checked){text-decoration:none}.unit:has(:checked) label{color:var(--mint)}.unit button{padding:6px 8px}#variants button.on{background:#1d423e;color:var(--mint)}#chosen{overflow-wrap:anywhere}@media(max-width:950px){header .badge{display:none}}@media(max-width:480px){.orb{width:98px}.cap{font-size:29px}#reason{max-width:100%!important}#best{max-width:100%}nav button{padding:7px 4px}#language{min-width:75px}.unit label{font-size:13px}}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#133f39"/><path fill="#66ecc6" d="M20 20Q-5 9 12 7Q20 0 20 20Q30 -4 33 12Q41 20 20 20Q45 31 28 33Q20 41 20 20Q10 44 7 28Q0 20 20 20"/></svg><div>Luck <span>Index</span></div></div>
+<nav><button data-tab="calc" class="on">Luck Cap</button><button data-tab="sets">İndeksim</button><button data-tab="manual">Odds hesabı</button></nav><span class="badge">ROLL A STICKMAN</span><select id="language" aria-label="Dil"><option value="tr">Türkçe</option><option value="en">English</option></select></header>
+<section id="calc">
+<div class="intro row"><div><h1>Luck Cap hesaplayıcı</h1><p>Seçili kartlardan en az birini bulmak için önerilen sınırı hesapla.</p></div><button id="reset">Varsayılana dön</button></div>
+<div class="grid">
+<div class="box"><div class="row"><h2>Roll ayarları</h2><span id="effective" class="badge"></span></div>
+<div class="fields">
+<label>Aktif ay<select id="moon"></select></label><label>Luck türü<select id="mode"><option>TOTAL · Ay dahil</option><option>Ay hariç</option></select></label>
+<label><span id="luckLabel">Cap kapalıyken TOTAL</span><input id="luck" value="99307" inputmode="decimal"></label><label>Luck Cap · boş = OFF<input id="cap" placeholder="OFF" inputmode="decimal"></label>
+<label>Roll sayısı<input id="roll" value="3M"></label><label>Kart sürümü<select id="version"><option>Void</option><option>Rainbow</option><option>Gold</option><option>Normal</option></select></label>
+</div>
+<div class="wrap" id="shortcuts"><button>3M</button><button>10M</button><button>50M</button><button>100M</button><button>500M</button><button>1B</button></div>
+<div class="row space"><label style="flex:1"><span id="verlabel">Void</span> oranı (%)<input id="rate" value="0,00054" inputmode="decimal"></label><button class="sm" id="rateReset" style="align-self:end">İlk oran</button><button class="sm" id="uncap" style="align-self:end">Cap OFF</button></div>
+<p class="note" id="mooninfo"></p><div class="note">TOTAL kullanıyorsan ay değişince oyundaki yeni toplamı gir. Ay, iksir ve hafta sonu bonusları ikinci kez eklenmez.</div></div>
+<div class="box result" aria-live="polite">
+<svg class="orb" viewBox="0 0 200 180" aria-hidden="true"><defs><linearGradient id="orb" x2=".6" y2="1"><stop stop-color="#c7fbff"/><stop offset=".48" stop-color="#b8a0ff"/><stop offset="1" stop-color="#5f48be"/></linearGradient><clipPath id="face"><circle cx="108" cy="84" r="53"/></clipPath></defs><g fill="none" stroke="#c2afff" opacity=".3"><circle cx="108" cy="84" r="66" stroke-dasharray="3 6"/><circle cx="108" cy="84" r="77"/></g><circle cx="108" cy="84" r="53" fill="url(#orb)"/><g clip-path="url(#face)" fill="#604dbe" opacity=".26"><circle cx="85" cy="66" r="14"/><circle cx="124" cy="44" r="6"/><circle cx="75" cy="89" r="5"/><circle cx="137" cy="108" r="22"/><circle cx="96" cy="121" r="9"/><circle cx="148" cy="70" r="10"/></g><path d="M57 73C8 118 27 143 118 107S206 28 159 46" fill="none" stroke="#74f7d5" stroke-width="3"/><path d="M51 22l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM164 116l3 11 10 3-10 3-3 11-3-11-10-3 10-3z" fill="#fff"/></svg>
+<div class="front"><div class="eyebrow">ÖNERİLEN LUCK CAP</div><div id="best" class="cap">—</div>
+<div id="reason" class="note" style="max-width:66%"></div>
+<div class="wrap space"><button id="apply" class="primary">Öneriyi uygula</button><button id="copy">Kopyala</button></div>
+<div class="metrics"><div><small>Mevcut şans</small><strong id="now" style="color:var(--vio)"></strong></div><div><small>Öneriyle şans</small><strong id="after" style="color:var(--mint)"></strong></div></div>
+<div id="graph"></div><div id="basis" class="note"></div><div class="note" id="notice"></div></div></div></div>
+<div class="box space"><div class="row"><h2>Seçili hedefler <span id="num" class="thin"></span></h2><div class="wrap"><button id="selectMoon">Ay kartlarını seç</button><button id="clear">Temizle</button></div></div><div id="chips" class="wrap choice"></div><div id="hint" class="note"></div></div>
+<div class="box space"><div class="row"><h2>Kart rehberi</h2><small id="count"></small></div>
+<div class="filters"><input id="search" aria-label="Kart ara" placeholder="Kart adı veya oran ara · 18B, 6.25Qa"><select aria-label="Filtre" id="kind"></select><select aria-label="Sıralama" id="sort"><option>Oyun sırası</option><option>En yüksek şans</option><option>En düşük cap</option></select></div>
+<div class="note">Kutuyla hedef ekle. Cap düğmesi yalnızca o kartın sınırını uygular. Yüzdeler mevcut ayara aittir. ¹ Eternal için sürüm çarpanı uygulanmaz.</div>
+<div class="table space"><table><thead><tr><th>Kart / oran</th><th>Tek kart cap</th><th>Temel şans</th><th id="verhead">Void / roll</th><th>Ort. roll</th><th id="nhead">En az bir</th></tr></thead><tbody id="list"></tbody></table></div></div></section>
+<section id="sets" hidden>
+<div class="intro row"><div><h1>İndeksim</h1><p>Bulduğun kartları işaretle. Kayıtlar yalnızca bu tarayıcıda saklanır.</p></div><div class="wrap"><button id="backup">Dışa aktar</button><button id="load">İçe aktar</button><input hidden id="file" type="file" accept=".json"></div></div>
+<div class="box"><div id="variants" class="wrap"></div><div class="row space"><h2 id="progress"></h2><span id="summary" class="badge"></span></div><div class="meter"><i id="meter"></i></div>
+<div class="filters"><input id="find" placeholder="Kart, oran veya ay ara" aria-label="Kart ara"><select id="tier" aria-label="Filtre"></select><select id="state" aria-label="Durum"><option>Tümü</option><option>Eksik</option><option>Bulundu</option></select></div>
+<div class="row"><div class="wrap"><button id="all">Görünenleri işaretle</button><button id="none">İşareti kaldır</button></div><span id="visible"></span></div>
+<p class="note space">Kart adını düzenlemek için kaleme bas. Numaralı yuvalara oyundaki adları yazabilirsin. Hedef düğmesi ilgili ayı ve sürümü seçer. Oyun içi TOTAL değerini kontrol et.</p>
+<div id="status" role="status" class="warn"></div><div id="cards"></div></div></section>
+<section id="manual" hidden><div class="intro"><h1>Odds hesabı</h1><p>Special dahil herhangi bir kart için oyunda gördüğün yüzdeyi kullan.</p></div><div class="grid"><div class="box"><h2 id="chosen">Tek kart</h2><div class="fields"><label>Odds ekranı (%)<input id="odd" value="3,3398"></label><label>Roll sayısı<input id="mn" value="3M"></label><label>Hedef sürüm<select id="mv"><option>Void</option><option>Rainbow</option><option>Gold</option><option>Normal</option><option>Doğrudan oran</option></select></label><label>Sürüm oranı (%)<input id="mr" value="0,00054"></label></div><p class="note">Odds satırı zaten son oranı gösteriyorsa veya kart Eternal ise “Doğrudan oran” seç. Girdiğin şans sabit kalır. Bu hesap Cap tahmini yapmaz.</p></div><div class="box result" id="manualOut"></div></div>
+<div class="box space"><h2>Special kart kontrolü</h2><p>İndeksteki taban payda tek başına Luck Cap’i belirlemez. Aynı paydadaki başka bir kartın yüzdesini kullanma. Hedefin kendi Odds satırını bulduğunda yukarıya gir.</p><div class="table"><table><thead><tr><th>Normal</th><th>Gold</th><th>Rainbow</th><th>Void</th><th>Adet</th></tr></thead><tbody id="special"></tbody></table></div></div></section>
+<footer>robuxfurkan luck index</footer>
+<script>
+'use strict';
+const [base,moons]=[[["Eternal","Snowveil",1e+19],["Eternal","Permafrost",7e+18],["Eternal","Solstice",5e+18],["Eternal","Hoarfrost",3.5e+18],["Eternal","Icefall",2.5e+18],["Eternal","Skybearer",2e+18],["Eternal","Worldturner",1.9e+18],["Eternal","Gigaframe",1.8e+18],["Eternal","Ironback",1.7e+18],["Eternal","Sicklewing",1.6e+18],["Eternal","Mazebreaker",1.5e+18],["Eternal","Icewake",1.4e+18],["Eternal","Islandback",1.3e+18],["Eternal","Sungrazer",1.2e+18],["Eternal","Frostbrand",1.15e+18],["Eternal","Stillwing",1.1e+18],["Eternal","Nightfire",1.05e+18],["Eternal","Infinite",1e+18],["Eternal","Riddlekeeper",9.5e+17],["Eternal","Skywyrm",9e+17],["Eternal","Manyhead",8.6e+17],["Eternal","Brightmane",8.25e+17],["Eternal","Petalstorm",7.9e+17],["Eternal","Worldsoul",7.5e+17],["Eternal","Packheart",7e+17],["Eternal","Dreamer",6.5e+17],["Eternal","Great Engine",6e+17],["Eternal","Songwhale",5.75e+17],["Eternal","Timeless",5.5e+17],["Eternal","Goldtail",5.25e+17],["Eternal","Chorus",5e+17],["Eternal","Skyfort",4.8e+17],["Eternal","TideTurner",4.6e+17],["Eternal","Abyss",4.25e+17],["Eternal","Lampwarden",4.05e+17],["Eternal","Mountainheart",3.85e+17],["Eternal","Starpair",3.65e+17],["Eternal","Masquerade",3.5e+17],["Eternal","Fatebinder",3.25e+17],["Eternal","Longnight",3.12e+17],["Eternal","Lightsplitter",3e+17],["Eternal","Glintwing",2.85e+17],["Eternal","Thundercrown",2.7e+17],["Eternal","Whiteout",2.6e+17],["Eternal","Starforger",2.5e+17],["Eternal","Moonward",2.4e+17],["Eternal","Wildfire",2.3e+17],["Eternal","Windborne",2.15e+17],["Eternal","Dawnbringer",2e+17],["Secret","The Peerless",100000000000.0],["Secret","The Wild Hunt",80000000000.0],["Secret","The Soul Shepherd",65000000000.0],["Secret","The Hourglass",50000000000.0],["Secret","The Grand Architect",40000000000.0],["Secret","The Conqueror",30000000000.0],["Secret","The Reckoning",22000000000.0],["Secret","The Final Harvest",20000000000.0],["Secret","The Sword Saint",19000000000.0],["Secret","The Great Beast",18000000000.0],["Secret","The Rose Queen",16500000000.0],["Secret","The Unchained",16000000000.0],["Secret","The Endless Winter",15000000000.0],["Secret","The Last Wall",15000000000.0],["Secret","The Skypiercer",14500000000.0],["Secret","The Dread Sovereign",14000000000.0],["Secret","The Bullseye",13500000000.0],["Secret","The Silencer",13000000000.0],["Secret","The Thunderhead",12500000000.0],["Secret","The Hundred Fists",12000000000.0],["Secret","The Arrowstorm",11500000000.0],["Secret","The Crowd King",11000000000.0],["Secret","The Immovable",10500000000.0],["Secret","The House",10000000000.0],["Secret","The Endless Charge",9750000000.0],["Secret","The Last Duelist",9500000000.0],["Secret","The Wall-Breaker",9250000000.0],["Secret","The Lantern King",9000000000.0],["Secret","The Last Song",8750000000.0],["Secret","The Unseen",8500000000.0],["Secret","The Wild King",8250000000.0],["Secret","The Mimic",8000000000.0],["Secret","The Lifegiver",7750000000.0],["Secret","The Phantom Hand",7500000000.0],["Secret","The Everflame",7250000000.0],["Secret","The Looking Glass",7000000000.0],["Secret","The Warmaster",6750000000.0],["Secret","The Unbroken",6500000000.0],["Secret","Iron Emperor",6000000000.0],["Secret","The First King",5500000000.0],["Secret","Dawn Saint",5250000000.0],["Secret","Aegis Paladin",5000000000.0],["Secret","Celestial Archer",4750000000.0],["Secret","Void Monarch",4500000000.0],["Secret","Starfall Archmage",4250000000.0],["Secret","Chronomancer",4000000000.0],["Secret","Tempest Lord",4000000000.0],["Secret","Eclipse Knight",3750000000.0],["Secret","Dragon Herald",3500000000.0],["Secret","Phantom Blade",3250000000.0],["Secret","Dusk Reaper",3000000000.0],["Secret","Sky Reaver",3000000000.0],["Secret","Bastion Colossus",2500000000.0],["Secret","Catapult Crew",2000000000.0],["Secret","Frost Sovereign",1500000000.0],["Secret","Eagle Eye",1250000000.0],["Secret","Sun Cavalier",1000000000.0],["Mythic","Oathkeeper",950000000.0],["Mythic","Archivist",850000000.0],["Mythic","Cinder Warlord",750000000.0],["Mythic","Vault Breaker",750000000.0],["Mythic","Dice Baron",700000000.0],["Mythic","Dread Marshal",650000000.0],["Mythic","Warchief",650000000.0],["Mythic","Crystal Paladin",600000000.0],["Mythic","Dragon",600000000.0],["Mythic","Spellwarden",550000000.0],["Mythic","Void Seer",500000000.0],["Mythic","Reaper Lord",450000000.0],["Mythic","Keeper of Ages",420000000.0],["Mythic","Vengeance Lord",420000000.0],["Mythic","Skylance",400000000.0],["Mythic","Wraithlord",400000000.0],["Mythic","Fortress Lord",380000000.0],["Mythic","Master Builder",380000000.0],["Mythic","Maestro",350000000.0],["Mythic","Primal Shifter",350000000.0],["Mythic","Fae Queen",300000000.0],["Mythic","Packlord",300000000.0],["Mythic","Seraph",300000000.0],["Mythic","Winter Warden",260000000.0],["Mythic","Ashbreaker",250000000.0],["Mythic","Undefeated",250000000.0],["Mythic","Dread Lord",220000000.0],["Mythic","Echo Sage",200000000.0],["Mythic","Sun Knight",200000000.0],["Mythic","Seal Master",180000000.0],["Mythic","Shadow Broker",150000000.0],["Mythic","Siege Ram",150000000.0],["Mythic","Grandmaster",140000000.0],["Mythic","Night Stalker",125000000.0],["Mythic","Kaleido Lord",120000000.0],["Mythic","Grand Gladiator",110000000.0],["Mythic","Fortune's Fool",100000000.0],["Mythic","Thunder Fist",100000000.0],["Mythic","Aegis Sentinel",80000000.0],["Mythic","Ballista Crew",60000000.0],["Mythic","Stormcaller",50000000.0],["Mythic","Storm Archer",40000000.0],["Mythic","Frost Witch",25000000.0],["Mythic","Ironclad",20000000.0],["Mythic","Lifebinder",15000000.0],["Mythic","Knight Errant",10000000.0],["Legendary","Banneret",5000000.0],["Legendary","Soulbinder",4000000.0],["Legendary","Battle Bard",3500000.0],["Legendary","Hour Warden",3200000.0],["Legendary","Retaliator",3200000.0],["Legendary","Dream Weaver",3000000.0],["Legendary","Glaive Dancer",3000000.0],["Legendary","Wildcaller",3000000.0],["Legendary","Citadel Guard",2800000.0],["Legendary","Gearmaster",2800000.0],["Legendary","Glacier Sage",2500000.0],["Legendary","Spellsmith",2500000.0],["Legendary","Gloom Reaper",2200000.0],["Legendary","Alpha Shifter",2000000.0],["Legendary","Firepot Crew",2000000.0],["Legendary","Grand Champion",2000000.0],["Legendary","Spellbreaker",1800000.0],["Legendary","Arena Lion",1600000.0],["Legendary","Master Thief",1500000.0],["Legendary","Wildborn Raider",1500000.0],["Legendary","Tiger Monk",1400000.0],["Legendary","Doom Knight",1200000.0],["Legendary","Prism Warden",1200000.0],["Legendary","Lucky Seven",1000000.0],["Legendary","War Marshal",1000000.0],["Legendary","Lionheart",800000.0],["Legendary","Heavy Crossbow",600000.0],["Legendary","Spark Adept",400000.0],["Legendary","Sharpshooter",300000.0],["Legendary","Battle Priest",150000.0],["Legendary","Shadowblade",100000.0],["Epic","Halberdier",40000.0],["Epic","Thunderer",40000.0],["Epic","Deadeye",35000.0],["Epic","Shade Caller",30000.0],["Epic","Trebuchet Crew",30000.0],["Epic","Enchantress",28000.0],["Epic","Avenger",26000.0],["Epic","Timekeeper",26000.0],["Epic","Bear Tamer",25000.0],["Epic","Rime Binder",25000.0],["Epic","Rampart",24000.0],["Epic","Siegewright",24000.0],["Epic","Skald",22000.0],["Epic","Adept",20000.0],["Epic","Night Reaper",20000.0],["Epic","Pyromancer",20000.0],["Epic","Blademaster",18000.0],["Epic","Witch Hunter",18000.0],["Epic","Werebear",16000.0],["Epic","Night Fox",15000.0],["Epic","Bronze Gladiator",14000.0],["Epic","Mirror Knight",12000.0],["Epic","Mountain Monk",12000.0],["Epic","Dread Knight",10000.0],["Epic","High Roller",10000.0],["Epic","Outrider",10000.0],["Epic","Vigil Knight",8000.0],["Epic","Bulwark Knight",5000.0],["Epic","Stone Warden",2000.0],["Rare","Wisp Keeper",900],["Rare","Crane Monk",800],["Rare","Gate Warden",800],["Rare","Sundial Sage",800],["Rare","Vow Blade",800],["Rare","Duelist",750],["Rare","Copyist",700],["Rare","Net Thrower",650],["Rare","Silver Sentry",600],["Rare","Thunder Acolyte",600],["Rare","Tourney Knight",550],["Rare","Gloom Guard",500],["Rare","Torchbearer",500],["Rare","Minstrel",450],["Rare","Scorpion Crew",450],["Rare","Bolt Smith",400],["Rare","Cutpurse",400],["Rare","Herbalist",400],["Rare","Bolt Scout",350],["Rare","Cardsharp",350],["Rare","Falconer",300],["Rare","Heart Weaver",300],["Rare","Pike Sentinel",300],["Rare","Hex Breaker",250],["Rare","Oathguard",250],["Rare","Longbowman",200],["Rare","Snow Weaver",150],["Rare","Standard Bearer",150],["Rare","Harvester",120],["Rare","Fang Shifter",100],["Rare","Handaxe Thrower",100],["Common","Crossbow Cadet",9],["Common","Flower Charmer",9],["Common","Grave Lantern",9],["Common","Payback Kid",9],["Common","Pickpocket",9],["Common","Sand Page",9],["Common","Houndkeeper",8],["Common","Lute Player",8],["Common","Scythe Hand",8],["Common","Seal Bearer",8],["Common","Sparkhand",8],["Common","Squire",8],["Common","Arena Hopeful",7],["Common","Cub Shifter",7],["Common","Frost Novice",7],["Common","Polished Squire",7],["Common","Rock Lobber",7],["Common","Shield Brawler",7],["Common","Tinker",7],["Common","Wall Recruit",7],["Common","Dice Kid",6],["Common","Grim Squire",6],["Common","Novice Monk",6],["Common","Page",6],["Common","Levy Spearman",6],["Common","Shield Recruit",5],["Common","Slinger",4],["Common","Bladeguard",3],["Common","Levy Militia",2]],[["Normal",1,53.5,null,[]],["Silver",1.5,20,69.5,[["Legendary","Lunar Sentinel",300000,false],["Legendary","Moonlit Lancer",600000,false],["Legendary","Moonblade",1000000,false],["Legendary","Silverwing Archer",2000000,false],["Legendary","Crescent Oracle",3500000,false]]],["Harvest",2,12,21,[["Legendary","Harvest #1",1500000,false],["Legendary","Harvest #2",3000000,false],["Legendary","Harvest #3",5000000,false],["Mythic","Harvest #4",10000000,false],["Mythic","Harvest #5",18000000,false]]],["Blue",3,7,6.5,[["Legendary","Frostfang Rider",8000000,false],["Mythic","Tidebreaker",15000000,false],["Mythic","Tidecaller",25000000,false],["Mythic","Riptide Marksman",50000000,false],["Mythic","Abyssal Warden",90000000,false]]],["Eclipse",5,4.5,2,[["Mythic","Eclipse #1",60000000,false],["Mythic","Eclipse BOSS",120000000,true],["Mythic","Eclipse #3",200000000,false],["Mythic","Eclipse #4",400000000,false],["Mythic","Eclipse #5",700000000,false]]],["Starfall",10,1.5,0.5,[["Mythic","Starfall #1",600000000,false],["Secret","Starfall #2",1200000000,false],["Secret","Starfall #3",2000000000,false],["Secret","Starfall BOSS",3250000000,true],["Secret","Starfall #5",4000000000,false]]],["Aurora",12,0.75,0.25,[["Legendary","Aurora #1",450000,false],["Legendary","Aurora #2",800000,false],["Mythic","Aurora #3",55000000,false],["Mythic","Aurora #4",95000000,false],["Secret","Aurora #5",6250000000,false]]],["Wish",15,0.75,0.25,[["Legendary","Gingerbread Guard",500000,false],["Legendary","Caroler",800000,false],["Mythic","Snowman Maker",50000000,false],["Mythic","The Toymaker",90000000,false],["Secret","The Nutcracker",6450000000,false]]]]];
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,html=(id,v)=>$(id).innerHTML=v,val=id=>$(id).value,idx=id=>$(id).selectedIndex;
+const rates=['0,00054','0,054','5,3971','94,5484'],mult=[1e6,1e4,100,1],units={'':1,k:1e3,m:1e6,b:1e9,t:1e12,qa:1e15,qi:1e18};
+function read(s,percent=false){
+ s=s.trim().toLowerCase();
+ if(!percent&&/^\d{1,3}(,\d{3}){2,}$/.test(s))s=s.replaceAll(',','');
+ if(!percent&&/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replaceAll('.','');
+ let a=s.match(/^(\d+(?:[.,]\d+)?)\s*(qa|qi|[kmbt])?$/);
+ return a&&!(percent&&a[2])?Number(a[1].replace(',','.'))*units[a[2]||'']:NaN
+}
+const num=id=>read(val(id)),pct=id=>read(val(id),true)/100,fmt=(x,n=3)=>x.toLocaleString(document.documentElement.lang==='en'?'en-US':'tr-TR',{maximumFractionDigits:n}),short=x=>{for(let [d,t] of [[1e18,'Qi'],[1e15,'Qa'],[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']])if(x>=d)return fmt(x/d,4)+t;return fmt(x)};
+const pc=p=>p===0?'%0':p>=1?'%100':p>=.9999995?'> %99,9999':'%'+(p<1e-14?(p*100).toExponential(3).replace('.',','):fmt(p*100,p>=.0001?4:12));
+const prob=(p,n)=>!n?0:p>=1?1:-Math.expm1(n*Math.log1p(-p)),chance=(p,n)=>p<1&&prob(p,n)===1?'> %99,9999':pc(prob(p,n)),avg=p=>p?short(1/p):'∞';
+const options=(id,a)=>html(id,a.map(x=>'<option>'+x+'</option>').join(''));
+options('moon',moons.map(m=>m[0]+' ×'+fmt(m[1])));
+options('kind',['Ay kartları','Seçili','Tümü',...new Set(base.map(a=>a[0]))]);
+let rows,selected,rec,cal1,cal2;
+function pool(j,targets=[]){
+ $('moon').selectedIndex=j;
+ const rank=n=>['Lunar Sentinel','Riptide Marksman','Caroler','Snowman Maker'].includes(n)?-1:n==='War Marshal'?1:0;
+ rows=base.concat(moons[j][4]).map(([t,n,d,blocked],i)=>({t,n,d,blocked,moon:i>=base.length,et:t==='Eternal'})).sort((a,b)=>b.d-a.d||rank(a.n)-rank(b.n));
+ let prev=[],s1=1,s2=1;
+ rows.forEach((r,i)=>{
+ r.i=i;
+ if(r.blocked)return;
+ if(r.t==='Common'){r.opt=1;return}
+ let lo=0,hi=r.d;
+ for(let k=0;k<64;k++){let l=(lo+hi)/2,sum=0;for(let d of prev)sum+=l/(d-l);if(sum<1)lo=l;else hi=l}
+ r.opt=Math.max(1,Math.round((lo+hi)/2));prev.push(r.d);s1*=1-1/r.d;s2*=1-2/r.d
+ });
+ cal1=.413577/s1;cal2=.164988/s2;
+ selected=new Set(rows.filter(r=>targets.includes(r.n)&&!r.blocked));
+ $('kind').selectedIndex=j?0:2;$('search').value='';
+}
+function score(l,v,save=false){
+ let s=1,z=0,c=false;
+ for(let r of rows){
+ if(r.blocked)continue;
+ if(!s&&!save)break;
+ if(!c&&r.t==='Common'){c=true;s*=Math.min(1,cal1*(cal2/cal1)**(l-1))}
+ let a=r.n==='Levy Militia'?1:Math.min(1,l/r.d),b=s*a,p=b*(r.et?1:v);
+ if(save){r.b=b;r.p=p}if(selected.has(r))z+=p;
+ s*=1-a;
+ }return Math.min(1,z)
+}
+function optimum(max,v){
+ let a=[...selected].filter(r=>v||r.et);if(!a.length)return [null,0];
+ let end=Math.min(max,Math.max(...a.map(r=>r.d))),b=end,z=score(end,v);
+ function test(x){x=Math.max(1,Math.min(end,x));let y=score(x,v);if(y>z){b=x;z=y}return y}
+ for(let r of a){test(r.opt);test(r.opt-1);test(r.opt+1)}
+ if(a.length>1&&end>1){
+ let step=end**(1/280),x=1,y=test(1),last=-1;
+ for(let i=1;i<=280;i++){
+ let next=i===280?end:step**i,w=score(next,v);
+ if(y>last&&y>=w||i===280&&w>y){
+ let lo=x/step,hi=next;
+ for(let k=0;k<65;k++){let u=(2*lo+hi)/3,h=(lo+2*hi)/3;if(score(u,v)>score(h,v))hi=h;else lo=u}
+ test(Math.floor(hi));test(Math.ceil(lo));test(Math.round(x))
+ }last=y;y=w;x=next
+ }}
+ return [b,z]
+}
+function plot(p,q,n){
+ let scale=prob(q,n)||1;
+ function line(probability,color,dash){
+ let points=Array.from({length:101},(_,i)=>4+i*4+','+(72-66*prob(probability,Math.round(n*i/100))/scale)).join(' ');
+ return '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>'}
+ html('graph','<svg viewBox="0 0 410 96" role="img" aria-label="Roll sayısına göre en az bir başarı şansı"><path d="M4 6H404M4 39H404M4 72H404" stroke="#ffffff25"/>'+line(q,'#66ecc6','none')+line(p,'#bdabff','5 4')+'<g fill="#b4bed2" font-size="12"><text x="4" y="90">0</text><text x="404" y="90" text-anchor="end">'+short(n)+' roll</text></g></svg>')
+}
+function denom(r){return r.d*(r.et?1:mult[idx('version')])}
+function table(n){
+ let q=val('search').trim().toLowerCase(),d=read(q),k=val('kind');
+ let a=rows.filter(r=>q?r.n.toLowerCase().includes(q)||d===denom(r)||d===r.d:k==='Ay kartları'?r.moon:k==='Seçili'?selected.has(r):k==='Tümü'||k===r.t);
+ if(idx('sort')===1)a.sort((a,b)=>(b.p||0)-(a.p||0));if(idx('sort')===2)a.sort((a,b)=>(a.opt||Infinity)-(b.opt||Infinity));
+ put('count',a.length+' kart');put('verhead',val('version')+' / roll¹');put('nhead',short(n)+' roll');
+ html('list',a.map(r=>'<tr class="'+(selected.has(r)?'sel':'')+'"><td><label><input type="checkbox" data-key="'+r.i+'" '+(selected.has(r)?'checked':'')+(r.blocked?' disabled':'')+'><span>'+r.n+'<small>'+r.t+' · '+short(denom(r))+(r.moon?' ☾':'')+'</small></span></label></td>'+(r.blocked?'<td colspan="5">BOSS · Odds doğrulanmadı</td>':'<td><button data-opt="'+r.opt+'">'+fmt(r.opt)+'</button></td><td>'+pc(r.b)+'</td><td>'+pc(r.p)+'</td><td>'+avg(r.p)+'</td><td>'+chance(r.p,n)+'</td>')+'</tr>').join('')||'<tr><td colspan="6">Kart bulunamadı. Ay ve filtre seçimini kontrol et.</td></tr>')
+}
+function update(){
+ let m=moons[idx('moon')],max=Math.floor(num('luck')*(idx('mode')?m[1]:1)),cap=val('cap').trim()?num('cap'):max,l=Math.min(max,cap),n=num('roll'),v=pct('rate');
+ put('luckLabel',idx('mode')?'Ay öncesi Luck':'Cap kapalıyken TOTAL');put('verlabel',val('version'));put('copy','Kopyala');
+ put('mooninfo',m[0]+' ×'+fmt(m[1])+' · Sky roll %'+fmt(m[2])+(m[3]?' · One potion %'+fmt(m[3]):''));
+ put('num','· '+selected.size);html('chips',[...selected].map(r=>'<button class="chip" data-del="'+r.i+'">'+r.n+' <b>'+short(denom(r))+' ×</b></button>').join(''));
+ put('hint',selected.size?'Ay değişince hedefler temizlenir. Arama tüm aktif kartları tarar.':'Aşağıdaki listeden bir veya daha fazla hedef seç.');
+ $('selectMoon').disabled=!idx('moon');$('clear').disabled=!selected.size;
+ let ok=Number.isSafeInteger(max)&&max>=1&&cap>=1&&cap<=Number.MAX_SAFE_INTEGER&&Number.isSafeInteger(n)&&n>0&&v>=0&&v<=1;
+ put('effective',ok?'Etkin ×'+fmt(l,6):'Girdiyi düzelt');
+ let [b,z]=ok?optimum(max,v):[null,0],p=ok?score(l,v,true):0;
+ rec=b===max?'':b;
+ $('apply').disabled=$('copy').disabled=!b;
+ put('best',b?(rec?fmt(b):'OFF'):'—');
+ put('reason',!ok?'Luck ve cap en az 1, roll pozitif tam sayı, oran %0–100 olmalı.':!selected.size?'Hedef seçilmedi.':!b?'Seçili sürüm oranı sıfır.':(rec?'Cap alanına '+b+' gir.':'Cap’i kapat. Erişilebilir en iyi Luck ×'+fmt(max)+'.'));
+ put('now',ok&&selected.size?chance(p,n):'—');put('after',b?chance(z,n):'—');
+ put('basis',b?'Öneriyle roll başına '+pc(z)+' · Ortalama '+avg(z)+' roll':'');
+ put('notice',b?(p===0?'Mevcut ayarda hedef şansı sıfır. ': '')+short(n)+' roll içinde en az bir hedef. '+([...selected].some(r=>r.t==='Common')?'Common tahminidir.':''):'');
+ if(b)plot(p,z,n);else html('graph','');
+ if(ok)table(n);else{html('list','');put('count','—');put('nhead','Roll')}
+}
+function tab(id){document.querySelectorAll('[data-tab]').forEach(b=>{let on=b.dataset.tab===id;b.classList.toggle('on',on);$(b.dataset.tab).hidden=!on});window.scrollTo(0,0)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function defaults(){
+ pool(1,['Lunar Sentinel','Silverwing Archer']);
+ for(let id of ['mode','version','sort'])$(id).selectedIndex=0;
+ $('cap').value='';$('rate').value=rates[0];$('roll').value='3M';$('luck').value='99307';update()
+}
+$('reset').onclick=defaults;
+$('calc').oninput=e=>{
+ let t=e.target;if(t.id==='moon')pool(idx('moon'));
+ if(t.id==='version')$('rate').value=rates[idx('version')];
+ if(t.type==='checkbox')selected[t.checked?'add':'delete'](rows[t.dataset.key]);
+ update()
+};
+$('calc').onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del)selected.delete(rows[b.dataset.del]);
+ else if(b.dataset.opt)$('cap').value=Number(b.dataset.opt)>=Math.floor(num('luck')*(idx('mode')?moons[idx('moon')][1]:1))?'':b.dataset.opt;
+ else if(b.parentNode.id==='shortcuts')$('roll').value=b.textContent;
+ else if(b.id==='selectMoon')rows.filter(r=>r.moon&&!r.blocked).forEach(r=>selected.add(r));
+ else if(b.id==='clear')selected.clear();
+ else if(b.id==='rateReset')$('rate').value=rates[idx('version')];
+ else if(b.id==='uncap')$('cap').value='';
+ else if(b.id==='apply')$('cap').value=rec;
+ else return;
+ update()
+};
+$('copy').onclick=async()=>{let x=String(rec||'OFF');try{await navigator.clipboard.writeText(x);put('copy','Kopyalandı')}catch{prompt('Cap değerini kopyala',x)}};
+const en=document.documentElement.lang==='en',tr=(a,b)=>en?b:a;
+const catalog=[],variants=['Normal','Gold','Rainbow','Void','Eternal'];
+function addUnit(t,n,d,m=0,blocked=false,extra=''){
+ catalog.push({id:catalog.length,t,n,d,m,blocked,extra,et:t==='Eternal'})
+}
+base.forEach(r=>addUnit(...r));
+moons.forEach((m,i)=>m[4].forEach(([t,n,d,b])=>addUnit(i===7?'Special':t,n,d,i,b,t)));
+function slots(t,count){for(let i=1;i<=count;i++)addUnit(t,t+' #'+i,null,0,true)}
+slots('Eternal',4);
+const openCount=281-catalog.filter(r=>!r.et&&r.t!=='Special').length;
+addUnit('Unit','Titanbreaker',null,0,true);
+slots('Unit',openCount-1);
+for(let [i,d] of [500000,750000,50000000,90000000,6000000000,6400000000].entries())addUnit('Special','Special #'+(i+1),d,0,true);
+for(let [i,name] of ['Halloween 2026','Christmas 2026','Thanksgiving 2026','Thanksgiving 2026','Raid Card','Season 1','Thanksgiving 2026','Halloween 2026','Raid Card','Season 2','Arena Card'].entries())addUnit('Special','Special #'+(7+i),null,0,true,name);
+for(let i=18;i<=24;i++)addUnit('Special','Special #'+i,null,0,true);
+const storageKey='luck-index-public-1';
+let found=new Set(),names={},variant=0,shown=[];
+function restoreData(data){
+ if(!Array.isArray(data.found)||!data.names||typeof data.names!=='object')throw Error();
+ let keys=new Set(),labels={};
+ for(let r of catalog){
+ for(let v of r.et?[4]:[0,1,2,3])keys.add(v+'-'+r.id);
+ let n=data.names[r.id];if(typeof n==='string'&&n.trim())labels[r.id]=n.trim().slice(0,60)
+ }
+ found=new Set(data.found.filter(x=>keys.has(x)));names=labels
+}
+try{let data=localStorage.getItem(storageKey);if(data)restoreData(JSON.parse(data))}catch{put('status',tr('Kayıt okunamadı.','Could not read saved data.'))}
+const serial=()=>JSON.stringify({found:[...found],names});
+function save(){
+ try{localStorage.setItem(storageKey,serial());put('status','')}catch{put('status',tr('Kayıt engellendi. Verilerini dışa aktar.','Storage blocked. Export your data.'))}
+ sets()
+}
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function key(r){return variant+'-'+r.id}
+function sets(){
+ let list=catalog.filter(r=>r.et===(variant===4)),q=val('find').toLowerCase().trim(),d=read(q),total=list.filter(r=>found.has(key(r))).length;
+ html('variants',variants.map((x,i)=>'<button class="'+(variant===i?'on':'')+'" data-v="'+i+'">'+x+'</button>').join(''));
+ put('progress',variants[variant]+' · '+total+' / '+list.length);
+ put('summary',(list.length-total)+tr(' eksik',' missing'));$('meter').style.width=(100*total/list.length)+'%';
+ let denom=r=>r.d*(r.et?1:[1,100,1e4,1e6][variant]);
+ shown=list.filter(r=>(!idx('tier')||val('tier')===r.t)&&(!idx('state')||found.has(key(r))===(idx('state')===2))&&(!q||[names[r.id],r.n,r.extra,r.t,r.m?moons[r.m][0]:''].join(' ').toLowerCase().includes(q)||d===denom(r)||d===r.d));
+ put('visible',shown.length+tr(' kart',shown.length===1?' card':' cards'));
+ $('all').disabled=$('none').disabled=!shown.length;
+ html('cards',shown.map(r=>'<div class="unit"><label><input type="checkbox" data-check="'+r.id+'" '+(found.has(key(r))?'checked':'')+'><span>'+escapeText(names[r.id]||r.n)+'<small>'+[r.t,r.m?moons[r.m][0]:'',r.extra!==r.t?r.extra:'',r.d?'1 / '+short(denom(r)):''].filter(Boolean).join(' · ')+'</small></span></label><button class="sm" aria-label="'+tr('Adı düzenle','Edit name')+'" data-edit="'+r.id+'">✎</button><button class="sm" data-go="'+r.id+'">'+(r.blocked?'Odds':tr('Hedef','Target'))+'</button></div>').join('')||'<p>'+tr('Sonuç yok.','No results.')+'</p>')
+}
+options('tier',[tr('Tüm sınıflar','All tiers'),...new Set(catalog.map(r=>r.t))]);
+$('sets').oninput=e=>{
+ let id=e.target.dataset.check;
+ if(id!==undefined){found[e.target.checked?'add':'delete'](key(catalog[id]));save()}
+ else if(e.target.id!=='file')sets()
+};
+$('sets').onclick=e=>{
+ let {v,edit,go}=e.target.dataset;
+ if(v!==undefined){variant=+v;$('tier').selectedIndex=0;sets()}
+ if(edit!==undefined){let n=prompt(tr('Kart adı','Card name'),names[edit]||catalog[edit].n);if(n!==null){names[edit]=n.trim().slice(0,60);save()}}
+ if(go!==undefined){
+ let r=catalog[go];
+ if(r.blocked){$('odd').value='';$('mv').selectedIndex=variant===4?4:3-variant;$('mv').dispatchEvent(new Event('input',{bubbles:true}));put('chosen',names[go]||r.n);tab('manual');return}
+ pool(r.m||idx('moon'),[r.n]);$('kind').selectedIndex=1;
+ if(!r.et&&idx('version')!==3-variant){$('version').selectedIndex=3-variant;$('rate').value=rates[3-variant]}
+ $('cap').value='';update();tab('calc')
+ }
+};
+for(let id of ['all','none'])$(id).onclick=()=>{if(shown.length>1&&!confirm(tr('Görünen kartları güncelle','Update visible cards')+' ('+shown.length+')?'))return;for(let r of shown)found[id==='all'?'add':'delete'](key(r));save()};
+$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serial()],{type:'application/json'}));a.download='luck-index.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{try{let f=$('file').files[0];if(!f)return;if(f.size>200000)throw Error();let data=JSON.parse(await f.text());if(confirm(tr('Mevcut indeks değiştirilsin mi?','Replace your current index?'))){restoreData(data);save()}}catch{put('status',tr('Geçersiz dosya.','Invalid file.'))}finally{$('file').value=''}};
+function manual(){
+ let n=num('mn'),b=pct('odd'),v=idx('mv')===4?1:pct('mr'),p=b*v;
+ if(!(b>=0&&b<=1&&v>=0&&v<=1&&Number.isSafeInteger(n)&&n>0)){put('manualOut','Oranlar %0–100 arasında, roll sayısı pozitif tam sayı olmalı.');return}
+ html('manualOut','<div class="eyebrow">'+short(n)+' ROLL · EN AZ BİR</div><div class="cap">'+chance(p,n)+'</div><p>Roll başına '+pc(p)+' · Ortalama '+avg(p)+' roll</p><div class="metrics">'+[.5,.9,.99].map(x=>'<div><small>'+pc(x)+' için gereken</small><strong>'+(p===1?1:p?short(Math.ceil(Math.log1p(-x)/Math.log1p(-p))):'∞')+' roll</strong></div>').join('')+'</div>')
+}
+$('manual').oninput=e=>{if(e.target.id==='mv'){$('mr').disabled=idx('mv')===4;$('mr').value=rates[idx('mv')]||'100'}manual()};
+html('special',[[5e5,2],[75e4,1],[8e5,1],[5e7,2],[9e7,2],[6e9,1],[6.4e9,1]].map(([d,c])=>'<tr>'+[1,100,1e4,1e6].map(x=>'<td>'+short(d*x)+'</td>').join('')+'<td>'+c+'</td></tr>').join(''));
+defaults();sets();manual();
+$('language').value=document.documentElement.lang;
+$('language').onchange=()=>{
+ const state={tab:document.querySelector('nav .on').dataset.tab,variant,fields:{},targets:[...selected].map(r=>r.n)};
+ for(let id of ['moon','mode','luck','cap','roll','version','rate','search','kind','sort','find','tier','state','odd','mn','mv','mr']){
+ let e=$(id);state.fields[id]=e.tagName==='SELECT'?e.selectedIndex:e.value
+ }
+ try{sessionStorage.setItem('switch',JSON.stringify(state))}catch{}
+ location.href=val('language')==='en'?'en.html':'index.html'
+};
+try{
+ let data=sessionStorage.getItem('switch');
+ if(data){sessionStorage.removeItem('switch');let state=JSON.parse(data);pool(state.fields.moon,state.targets);variant=state.variant;
+ for(let [id,v] of Object.entries(state.fields)){let e=$(id);if(e.tagName==='SELECT')e.selectedIndex=v;else e.value=v}
+ $('mr').disabled=idx('mv')===4;update();sets();manual();tab(state.tab)}
+}catch{}
+
+</script></main></body></html>
